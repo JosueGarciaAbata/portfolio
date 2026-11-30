@@ -54,27 +54,17 @@ the user's role in the project.
 
 I issued the TLS certificate with AWS Certificate Manager and put the app behind HTTPS.
 
-I built the compilation module that turns each document into a PDF inside the isolated container.
+I built the compiler and the PDF viewer, running each document in an isolated Docker container.
 
-I built the PDF viewer and the ZIP import and export.
+I added ZIP import and export, and Ctrl+S saves, compiles and stores the last PDF encrypted.
 
-Ctrl+S saves and compiles, and the last PDF is stored encrypted.
+I set up SonarQube in CI to block changes with quality issues and resolved 82 security and reliability findings.
 
-I set up a SonarQube quality gate that blocks pull requests.
+I refactored a large service into 8 smaller components to make it easier to maintain.
 
-It took security from E to A, reliability from C to A and coverage from 62.2% to 83.8%.
+I resolved 54 dependency vulnerabilities and analyzed the application security with Trivy and OWASP ZAP.
 
-I refactored a 487-line service into 8 components.
-
-I grew the backend tests from 78 to 171+, with 439 passing frontend tests.
-
-I cleared 54 npm vulnerabilities.
-
-I ran an authenticated OWASP ZAP scan that exposed a real 500 error.
-
-I wrote 52 attack tests, including ZIP bombs and Zip Slip, and 143 authorization tests across endpoints and roles.
-
-A k6 load test with 50 users reached 76 requests per second with a p95 of 109 ms.
+I load-tested the application with k6 at 50 users, with 95% of responses under 109 ms.
 
 ## The editor
 
