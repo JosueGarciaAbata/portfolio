@@ -2,7 +2,7 @@ import { getBlogPermalink } from './utils/permalinks';
 
 type Lang = 'en' | 'es';
 
-const linkedin = 'https://www.linkedin.com/in/josu%C3%A9-garc%C3%ADa-07ab94297/';
+const linkedin = 'https://www.linkedin.com/in/josue-garcia-07ab94297/';
 const email = 'josuegarcab2@gmail.com';
 
 export const getHeaderData = (lang: Lang = 'en') => {
