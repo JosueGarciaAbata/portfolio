@@ -28,7 +28,8 @@ export default defineConfig({
     tailwind({
       applyBaseStyles: false,
     }),
-    sitemap(),
+    // Tag and category pages are noindex, so they stay out of the sitemap.
+    sitemap({ filter: (page) => !/\/(tag|category)\//.test(page) }),
     mdx(),
     icon({
       include: {

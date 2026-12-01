@@ -60,5 +60,4 @@ I fixed issues on the website and in the tests.
 
 ## Links
 
-- **Live app:** [iron-zone.stratiumhub.com](https://iron-zone.stratiumhub.com)
 - **Source code:** [github.com/JoelBonillaG/iron_zone_odoo_das](https://github.com/JoelBonillaG/iron_zone_odoo_das)

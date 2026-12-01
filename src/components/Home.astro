@@ -6,7 +6,7 @@ import profile from '~/assets/images/profile.jpg';
 import ProjectsHighlightedPosts from '~/components/widgets/ProjectsHighlightedPosts.astro';
 import Button from '~/components/ui/Button.astro';
 import { Icon } from 'astro-icon/components';
-import { getPermalink } from '~/utils/permalinks';
+import { getCanonical, getPermalink } from '~/utils/permalinks';
 
 export interface Props {
   lang?: 'en' | 'es';
@@ -16,90 +16,153 @@ const { lang = 'en' } = Astro.props;
 const t = (en: string, es: string) => (lang === 'es' ? es : en);
 
 const metadata = {
-  title: t('Full Stack Developer Portfolio — Josue Garcia', 'Portafolio de Desarrollador Full Stack — Josue Garcia'),
+  title: t('Josué García Abata | Full Stack Developer', 'Josué García Abata | Desarrollador Full Stack'),
   ignoreTitleTemplate: true,
+  description: t(
+    'Josué García Abata, Full Stack Developer in Ecuador. Spring Boot, FastAPI, Angular, AWS and artificial intelligence assistants (RAG). See projects, experience and CV.',
+    'Josué García Abata, Desarrollador Full Stack en Ecuador. Spring Boot, FastAPI, Angular, AWS y asistentes con inteligencia artificial (RAG). Proyectos, experiencia y CV.'
+  ),
+  openGraph: { locale: t('en_US', 'es_EC') },
+  languageAlternates: [
+    { hreflang: 'en', href: String(getCanonical('/')) },
+    { hreflang: 'es', href: String(getCanonical('/es')) },
+    { hreflang: 'x-default', href: String(getCanonical('/')) },
+  ],
 };
 
-const heroStack = ['java', 'spring', 'amazonwebservices', 'docker', 'angular'];
+const heroStack = ['devicon:java', 'devicon:spring', 'tabler:brand-aws', 'devicon:docker', 'devicon:angular'];
 
 const skillGroups = [
   {
     title: 'Backend',
-    icon: 'tabler:server-2',
     skills: [
       { name: 'Java', icon: 'devicon:java' },
       { name: 'Spring Boot', icon: 'devicon:spring' },
       { name: 'Python', icon: 'devicon:python' },
       { name: 'FastAPI', icon: 'devicon:fastapi' },
       { name: 'Node.js', icon: 'devicon:nodejs' },
-    ],
-  },
-  {
-    title: 'Frontend',
-    icon: 'tabler:device-laptop',
-    skills: [
-      { name: 'Angular', icon: 'devicon:angular' },
-      { name: 'React', icon: 'devicon:react' },
-      { name: 'TypeScript', icon: 'devicon:typescript' },
-    ],
-  },
-  {
-    title: t('AI', 'IA'),
-    icon: 'tabler:brain',
-    skills: [
-      { name: 'RAG', icon: 'tabler:file-search' },
-      { name: 'AI Agents', icon: 'tabler:robot' },
-      { name: t('Automation', 'Automatización'), icon: 'tabler:settings-automation' },
-      { name: 'Computer Vision', icon: 'tabler:eye' },
-    ],
-  },
-  {
-    title: t('Databases', 'Bases de datos'),
-    icon: 'tabler:database',
-    skills: [
-      { name: 'PostgreSQL', icon: 'devicon:postgresql' },
-      { name: 'MySQL', icon: 'devicon:mysql' },
-      { name: 'Redis', icon: 'devicon:redis' },
-      { name: 'Oracle', icon: 'devicon:oracle' },
-      { name: 'SQLite', icon: 'devicon:sqlite' },
-    ],
-  },
-  {
-    title: t('Architecture', 'Arquitectura'),
-    icon: 'tabler:hierarchy-2',
-    skills: [
-      { name: 'Microservices', icon: 'tabler:topology-star-3' },
+      { name: 'NestJS', icon: 'devicon:nestjs' },
+      { name: 'gRPC', icon: 'tabler:arrows-exchange' },
+      { name: 'WebSockets', icon: 'tabler:plug-connected' },
       { name: 'REST APIs', icon: 'tabler:api' },
+      { name: t('Microservices', 'Microservicios'), icon: 'tabler:topology-star-3' },
       { name: 'API Gateway', icon: 'tabler:layout-board' },
     ],
   },
   {
-    title: t('Testing', 'Pruebas'),
-    icon: 'tabler:checkup-list',
+    title: 'Frontend',
     skills: [
-      { name: 'JUnit', icon: 'devicon:junit' },
-      { name: 'Playwright', icon: 'devicon:playwright' },
-      { name: 'Postman', icon: 'devicon:postman' },
-      { name: 'k6', icon: 'devicon:k6' },
+      { name: 'Angular', icon: 'devicon:angular' },
+      { name: 'React', icon: 'devicon:react' },
+      { name: 'TypeScript', icon: 'devicon:typescript' },
+      { name: 'JavaScript', icon: 'devicon:javascript' },
     ],
   },
   {
-    title: t('DevOps & Monitoring', 'DevOps y monitoreo'),
-    icon: 'tabler:cloud-cog',
+    title: t('Databases', 'Bases de datos'),
     skills: [
-      { name: 'Docker', icon: 'devicon:docker' },
-      { name: 'AWS', icon: 'devicon:amazonwebservices' },
+      { name: 'PostgreSQL', icon: 'devicon:postgresql' },
+      { name: 'pgvector', icon: 'tabler:vector-triangle' },
+      { name: 'Oracle', icon: 'tabler:database' },
+      { name: 'MySQL', icon: 'tabler:brand-mysql' },
+      { name: 'SQLite', icon: 'devicon:sqlite' },
+      { name: 'Redis', icon: 'devicon:redis' },
+      { name: t('Flyway migrations', 'Migraciones con Flyway'), icon: 'devicon:flyway' },
+    ],
+  },
+  {
+    title: t('Artificial Intelligence', 'Inteligencia Artificial'),
+    skills: [
+      { name: 'RAG', icon: 'tabler:file-search' },
+      { name: t('Agents', 'Agentes'), icon: 'tabler:robot' },
+      { name: 'OpenAI', icon: 'tabler:brand-openai' },
+      { name: 'Amazon Bedrock', icon: 'tabler:brand-aws' },
+      { name: 'Computer Vision', icon: 'tabler:eye' },
+      { name: 'PyTorch', icon: 'devicon:pytorch' },
+      { name: t('Automation', 'Automatización'), icon: 'tabler:settings-automation' },
+    ],
+  },
+  {
+    title: t('Cloud & DevOps', 'Nube y DevOps'),
+    skills: [
+      { name: 'AWS', icon: 'tabler:brand-aws' },
       { name: 'Azure', icon: 'devicon:azure' },
+      { name: 'CI/CD', icon: 'tabler:refresh-dot' },
+      { name: 'Docker', icon: 'devicon:docker' },
+      { name: 'Kubernetes', icon: 'devicon:kubernetes' },
+      { name: 'Terraform', icon: 'devicon:terraform' },
       { name: 'GitHub Actions', icon: 'devicon:githubactions' },
+      { name: 'Jenkins', icon: 'devicon:jenkins' },
+      { name: 'Nginx', icon: 'tabler:server' },
+      { name: 'Linux', icon: 'devicon:linux' },
       { name: 'Prometheus', icon: 'devicon:prometheus' },
       { name: 'Grafana', icon: 'devicon:grafana' },
+      { name: 'Git', icon: 'devicon:git' },
+      { name: 'Scrum', icon: 'tabler:layout-kanban' },
+    ],
+  },
+  {
+    title: t('Testing & Security', 'Pruebas y seguridad'),
+    skills: [
+      { name: 'JUnit 5', icon: 'devicon:junit' },
+      { name: 'Mockito', icon: 'tabler:test-pipe' },
+      { name: 'Playwright', icon: 'devicon:playwright' },
+      { name: 'Postman', icon: 'devicon:postman' },
+      { name: 'k6', icon: 'devicon:k6' },
+      { name: 'SonarQube', icon: 'devicon:sonarqube' },
+      { name: 'OWASP ZAP', icon: 'tabler:shield-check' },
+      { name: 'Trivy', icon: 'tabler:scan' },
+      { name: 'JWT', icon: 'tabler:key' },
     ],
   },
 ];
 
 const softSkills = [
-  { name: t('Communication', 'Comunicación'), icon: 'tabler:message-circle', text: t('I explain technical decisions clearly and ask before assuming.', 'Explico decisiones técnicas con claridad y pregunto antes de suponer.') },
-  { name: t('Teamwork', 'Trabajo en equipo'), icon: 'tabler:users-group', text: t('I collaborate through Git and code reviews, following what the team agrees on.', 'Colaboro con Git y revisiones de código, cumpliendo con lo acordado en el equipo.') },
+  {
+    name: t('Communication', 'Comunicación'),
+    icon: 'tabler:message-circle',
+    text: t(
+      'I explain technical decisions clearly and ask before assuming.',
+      'Explico decisiones técnicas con claridad y pregunto antes de suponer.'
+    ),
+  },
+  {
+    name: t('Teamwork', 'Trabajo en equipo'),
+    icon: 'tabler:users-group',
+    text: t(
+      'I collaborate through Git, code reviews and Scrum, following what the team agrees on.',
+      'Colaboro con Git, revisiones de código y Scrum, cumpliendo con lo acordado en el equipo.'
+    ),
+  },
+  {
+    name: t('Problem solving', 'Resolución de problemas'),
+    icon: 'tabler:bulb',
+    text: t(
+      'I understand the problem before choosing the technology.',
+      'Entiendo el problema antes de elegir la tecnología.'
+    ),
+  },
+  {
+    name: t('Client focus', 'Orientación al cliente'),
+    icon: 'tabler:target-arrow',
+    text: t(
+      'I work directly with clients to understand what they need.',
+      'Trabajo directamente con los clientes para entender lo que necesitan.'
+    ),
+  },
+];
+
+const aboutFacts = [
+  { icon: 'tabler:map-pin', text: 'Ambato, Ecuador' },
+  {
+    icon: 'tabler:school',
+    text: t(
+      'Software Engineering, Universidad Técnica de Ambato (Jun 2027)',
+      'Ingeniería de Software, Universidad Técnica de Ambato (jun 2027)'
+    ),
+  },
+  { icon: 'tabler:language', text: t('Spanish (native), English (B2)', 'Español (nativo), inglés (B2)') },
+  { icon: 'tabler:world', text: t('Open to remote work', 'Disponible para trabajo remoto') },
 ];
 
 const experience = {
@@ -168,27 +231,27 @@ const jobs = [
     name: experience.company,
     role: experience.role,
     period: experience.period,
-    headline: t('An AI support assistant with <em>RAG</em>', 'Un asistente de soporte con IA y <em>RAG</em>'),
+    headline: t('An artificial intelligence support assistant with <em>RAG</em>', 'Un asistente de soporte con inteligencia artificial y <em>RAG</em>'),
     bullets: [
       {
-        lead: t('AI support platform.', 'Plataforma de soporte con IA.'),
+        lead: t('Artificial intelligence support platform.', 'Plataforma de soporte con inteligencia artificial.'),
         text: t(
-          'Built a multi-tenant platform with FastAPI, Angular and PostgreSQL, deployed on Azure with CI/CD.',
-          'Construí una plataforma multi-tenant con FastAPI, Angular y PostgreSQL, desplegada en Azure con CI/CD.'
+          'Built a multi-tenant platform with <strong>FastAPI, Angular and PostgreSQL</strong>, deployed on <strong>Azure with CI/CD</strong>.',
+          'Construí una plataforma multi-tenant con <strong>FastAPI, Angular y PostgreSQL</strong>, desplegada en <strong>Azure con CI/CD</strong>.'
         ),
       },
       {
         lead: t('RAG and agents.', 'RAG y agentes.'),
         text: t(
-          'Added a RAG pipeline (pgvector) and an agent orchestrator connected to WhatsApp.',
-          'Añadí un pipeline RAG (pgvector) y un orquestador de agentes conectado a WhatsApp.'
+          'Added a <strong>RAG pipeline (pgvector)</strong> and an <strong>agent orchestrator</strong> connected to WhatsApp.',
+          'Añadí un <strong>pipeline RAG (pgvector)</strong> y un <strong>orquestador de agentes</strong> conectado a WhatsApp.'
         ),
       },
       {
         lead: '',
         text: t(
-          'An assistant on WhatsApp that answers customers and automates repetitive support tasks for a team of four.',
-          'Un asistente en WhatsApp que responde a los clientes y automatiza tareas repetitivas de soporte de un equipo de cuatro personas.'
+          'An assistant on WhatsApp that answers customers and <strong>automates repetitive support tasks</strong> for a team of four.',
+          'Un asistente en WhatsApp que responde a los clientes y <strong>automatiza tareas repetitivas de soporte</strong> de un equipo de cuatro personas.'
         ),
       },
     ],
@@ -206,22 +269,22 @@ const jobs = [
       {
         lead: t('Full stack delivery.', 'Desarrollo full stack.'),
         text: t(
-          'Developed and deployed web applications with Angular, NestJS, PostgreSQL and Docker.',
-          'Desarrollé y desplegué aplicaciones web con Angular, NestJS, PostgreSQL y Docker.'
+          'Developed and deployed web applications with <strong>Angular, NestJS, PostgreSQL and Docker</strong>.',
+          'Desarrollé y desplegué aplicaciones web con <strong>Angular, NestJS, PostgreSQL y Docker</strong>.'
         ),
       },
       {
         lead: t('Real time.', 'Tiempo real.'),
         text: t(
-          'Built real-time features with WebSockets and JWT authentication.',
-          'Construí funciones en tiempo real con WebSockets y autenticación JWT.'
+          'Built real-time features with <strong>WebSockets and JWT authentication</strong>.',
+          'Construí funciones en tiempo real con <strong>WebSockets y autenticación JWT</strong>.'
         ),
       },
       {
         lead: t('Testing and deployment.', 'Pruebas y despliegue.'),
         text: t(
-          'Playwright system tests, and CI/CD with production deployment on a VPS with Nginx, SSL and Cloudflare.',
-          'Pruebas de sistema con Playwright, y CI/CD con despliegue en producción en un VPS con Nginx, SSL y Cloudflare.'
+          '<strong>Playwright</strong> system tests, and <strong>CI/CD</strong> with production deployment on a <strong>VPS with Nginx, SSL and Cloudflare</strong>.',
+          'Pruebas de sistema con <strong>Playwright</strong>, y <strong>CI/CD</strong> con despliegue en producción en un <strong>VPS con Nginx, SSL y Cloudflare</strong>.'
         ),
       },
     ],
@@ -298,6 +361,22 @@ const heroLinks = [
   { label: 'Email', href: 'mailto:josuegarcab2@gmail.com', icon: 'tabler:mail' },
 ];
 
+const personJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Josué García Abata',
+    alternateName: ['Josue Garcia', 'Josue Garcia Abata'],
+    jobTitle: t('Full Stack Developer', 'Desarrollador Full Stack'),
+    description: metadata.description,
+    url: String(getCanonical('/')),
+    image: String(new URL(profile.src, Astro.site)),
+    address: { '@type': 'PostalAddress', addressLocality: 'Ambato', addressCountry: 'EC' },
+    sameAs: heroLinks.filter((l) => l.href.startsWith('http')).map((l) => l.href),
+  },
+});
+
 const cvText = t('Download CV', 'Descargar CV');
 const cvHref = t('/cv/Josue_Garcia_en.pdf', '/cv/Josue_Garcia_es.pdf');
 
@@ -309,6 +388,7 @@ const section = 'scroll-mt-[96px] md:scroll-mt-[88px]';
 ---
 
 <Layout metadata={metadata} lang={lang}>
+  <script is:inline type="application/ld+json" set:html={personJsonLd} />
   <!-- Hero ******************* -->
 
   <div id="home" class={section}>
@@ -324,16 +404,13 @@ const section = 'scroll-mt-[96px] md:scroll-mt-[88px]';
           <h2 class="hero-role ln" style="--d:340ms">
             <span>{t('Full Stack Developer', 'Desarrollador Full Stack')}</span>
           </h2>
-          <p class="hero-role-i ln" style="--d:420ms"><span><em class="grad-i">{t('Software Engineer', 'Ingeniero de Software')}</em></span></p>
           <p class="hero-sub ln" style="--d:500ms">
-            <span>
-              {
-                t(
-                  '2 years of experience building scalable applications, APIs, dashboards, microservice systems and more.',
-                  '2 años de experiencia construyendo aplicaciones escalables, APIs, dashboards, sistemas de microservicios y más.'
-                )
-              }
-            </span>
+            <span
+              set:html={t(
+                'I build web applications with <strong>Spring Boot, FastAPI and Angular</strong> and deploy them to <strong>AWS and Azure</strong>. I integrate <strong>artificial intelligence</strong> into customer support (RAG) and <strong>intelligent document processing</strong>.',
+                'Construyo aplicaciones web con <strong>Spring Boot, FastAPI y Angular</strong> y las despliego en <strong>AWS y Azure</strong>. Integro <strong>inteligencia artificial</strong> en soporte al cliente (RAG) y en <strong>procesamiento inteligente de documentos</strong>.'
+              )}
+            />
           </p>
 
           <div class="mt-10 fade-up" style="--d:560ms">
@@ -363,7 +440,7 @@ const section = 'scroll-mt-[96px] md:scroll-mt-[88px]';
             {
               heroStack.map((name, i) => (
                 <span class="tech-tile tech-float" style={`--i:${i}`}>
-                  <Icon name={`devicon:${name}`} class="h-7 w-7" />
+                  <Icon name={name} class="h-7 w-7" />
                 </span>
               ))
             }
@@ -383,11 +460,45 @@ const section = 'scroll-mt-[96px] md:scroll-mt-[88px]';
     </section>
   </div>
 
+  <!-- About ************************* -->
+
+  <section id="about" class={section}>
+    <div class="max-w-screen-2xl mx-auto px-4 md:px-6 py-16 md:py-20">
+      <h2 class="ed-h2 mb-8" set:html={t('About <em>me.</em>', 'Sobre <em>mí.</em>')} />
+      <div class="grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-16">
+        <div class="about-text space-y-5 text-lg md:text-xl text-muted dark:text-slate-300 leading-relaxed max-w-3xl">
+          <p
+            set:html={t(
+              'Since 2025 I have worked as a <strong>freelance developer, directly with clients</strong>, from understanding what they need to putting the product in production.',
+              'Desde 2025 trabajo como <strong>desarrollador freelance, directamente con clientes</strong>, desde entender lo que necesitan hasta poner el producto en producción.'
+            )}
+          />
+          <p
+            set:html={t(
+              'I like <strong>solving problems, starting by understanding them</strong>. In my professional work I analyze how a team works and which tasks it repeats, make the <strong>architecture decisions</strong> and build the solution, from web applications to <strong>artificial intelligence assistants</strong> that automate repetitive support work.',
+              'Me gusta <strong>resolver problemas, empezando por entenderlos</strong>. En mi trabajo profesional analizo cómo trabaja un equipo y qué tareas repite, tomo las <strong>decisiones de arquitectura</strong> y construyo la solución, desde aplicaciones web hasta <strong>asistentes con inteligencia artificial</strong> que automatizan tareas repetitivas de soporte.'
+            )}
+          />
+        </div>
+        <ul class="space-y-4">
+          {
+            aboutFacts.map((f) => (
+              <li class="flex gap-3 text-default dark:text-slate-200">
+                <Icon name={f.icon} class="mt-0.5 h-5 w-5 flex-none text-primary dark:text-blue-300" aria-hidden="true" />
+                {f.text}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- Experience ************** -->
 
-  <section id="experience" class={section}>
+  <section id="experience" class:list={[section, 'overflow-x-clip']}>
     <div class="max-w-screen-2xl mx-auto px-4 md:px-6 py-16 md:py-20">
-      <h2 class="ed-h2 mb-10 md:mb-12" set:html={t("Where I've <em>worked.</em>", 'Donde he <em>trabajado.</em>')} />
+      <h2 class="ed-h2 mb-10 md:mb-12" set:html={t('<em>Experience.</em>', '<em>Experiencia.</em>')} />
 
       <div>
         {
@@ -396,11 +507,11 @@ const section = 'scroll-mt-[96px] md:scroll-mt-[88px]';
               <div>
                 <h3 class="text-3xl font-bold tracking-tight text-default dark:text-slate-100 [text-shadow:0_6px_36px_rgb(59_130_246/0.32)] dark:[text-shadow:0_0_42px_rgb(59_130_246/0.45)] md:text-4xl">{job.role} <span class="font-normal text-slate-400 dark:text-slate-500">@</span> {job.name}</h3>
                                 <div class="relative mt-8"><div class="relative"><p class="bg-gradient-to-r from-slate-900 via-blue-700 to-blue-500 bg-clip-text text-2xl font-bold leading-tight tracking-tighter text-transparent dark:from-white dark:via-blue-200 dark:to-blue-400 md:text-3xl [&_em]:pr-2 [&_em]:font-normal [&_em]:italic [&_em]:[font-family:Gloock,Georgia,serif]" set:html={job.headline} />
-                <ul class="mt-6 space-y-4 text-muted dark:text-slate-300">
+                <ul class="xp-list mt-6 space-y-4 text-muted dark:text-slate-300">
                   {job.bullets.map((b) => (
                     <li class="flex gap-3">
                                             <span>
-                        {b.lead} {b.text}
+                        {b.lead && <strong>{b.lead}</strong>} <Fragment set:html={b.text} />
                       </span>
                     </li>
                   ))}
@@ -450,6 +561,7 @@ const section = 'scroll-mt-[96px] md:scroll-mt-[88px]';
       classes={{ container: 'max-w-screen-2xl' }}
       title={t('Featured <em>projects.</em>', 'Proyectos <em>destacados.</em>')}
       linkText={t('All projects', 'Todos los proyectos')}
+      moreText={t('View more', 'Ver más')}
       postIds={[
         'textflow-secure-latex-editor',
         'brunexa-bank',
@@ -487,22 +599,20 @@ const section = 'scroll-mt-[96px] md:scroll-mt-[88px]';
   <!-- Skills ************************* -->
 
   <section id="skills" class={section}>
-    <div class="max-w-screen-2xl mx-auto px-4 md:px-6 py-16 md:py-28">
-      <h2 class="ed-h2 mb-10 md:mb-14" set:html={t('Technical <em>skills.</em>', 'Habilidades <em>técnicas.</em>')} />
+    <div class="max-w-screen-2xl mx-auto px-4 md:px-6 py-16 md:py-20">
+      <h2 class="ed-h2 mb-10" set:html={t('Technical <em>skills.</em>', 'Habilidades <em>técnicas.</em>')} />
 
-      <div class="grid md:grid-cols-2 gap-x-16 gap-y-12 md:gap-y-14">
+      <div class="grid md:grid-cols-2 gap-x-16 gap-y-9">
         {
           skillGroups.map((group) => (
             <div class="sk-group">
               <h3 class="sk-title"><span class="sk-skew">{group.title}</span></h3>
               <div class="sk-line"></div>
-              <ul class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-5">
-                {group.skills.map((skill, i) => (
-                  <li class="sk-item" style={`--i:${i}`}>
-                    <span class="sk-ico">
-                      <Icon name={skill.icon} class="h-7 w-7" aria-hidden="true" />
-                    </span>
-                    <span class="text-lg">{skill.name}</span>
+              <ul class="flex flex-wrap gap-x-6 gap-y-3">
+                {group.skills.map((skill) => (
+                  <li class="sk-item">
+                    <Icon name={skill.icon} class="h-5 w-5 flex-none" aria-hidden="true" />
+                    {skill.name}
                   </li>
                 ))}
               </ul>
@@ -517,53 +627,21 @@ const section = 'scroll-mt-[96px] md:scroll-mt-[88px]';
 
   <section id="soft-skills" class={section}>
     <div class="max-w-screen-2xl mx-auto px-4 md:px-6 py-16 md:py-20">
-      <h2 class="ed-h2 mb-10 md:mb-14" set:html={t('Soft <em>skills.</em>', 'Habilidades <em>blandas.</em>')} />
-      <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-6 max-w-4xl">
+      <h2 class="ed-h2 mb-10" set:html={t('Soft <em>skills.</em>', 'Habilidades <em>blandas.</em>')} />
+
+      <div class="grid md:grid-cols-2 gap-x-16 gap-y-9">
         {
-          softSkills.map((skill, i) => (
-            <li class="sk-item" style={`--i:${i}`}>
-              <span class="sk-ico">
-                <Icon name={skill.icon} class="h-7 w-7" aria-hidden="true" />
-              </span>
-              <span>
-                <span class="block text-lg">{skill.name}</span>
-                <span class="block text-sm font-normal text-muted dark:text-slate-400">{skill.text}</span>
-              </span>
-            </li>
+          softSkills.map((skill) => (
+            <div class="sk-group">
+              <h3 class="sk-title"><span class="sk-skew">{skill.name}</span></h3>
+              <div class="sk-line"></div>
+              <p class="flex items-center gap-2 font-medium">
+                <Icon name={skill.icon} class="h-5 w-5 flex-none" aria-hidden="true" />
+                {skill.text}
+              </p>
+            </div>
           ))
         }
-      </ul>
-    </div>
-  </section>
-
-  <!-- About + Certification ************************* -->
-
-  <section id="about" class={section}>
-    <div class="max-w-screen-2xl mx-auto px-4 md:px-6 py-16 md:py-28">
-      <h2 class="ed-h2 mb-8" set:html={t('About <em>me.</em>', 'Sobre <em>mí.</em>')} />
-      <p class="text-xl md:text-2xl text-muted dark:text-slate-300 leading-relaxed max-w-3xl">
-        {
-          t(
-            'Full Stack Developer focused on scalable applications: REST APIs with clean architecture, databases, CI/CD pipelines and Python automation.',
-            'Desarrollador Full Stack enfocado en aplicaciones escalables: APIs REST con arquitectura limpia, bases de datos, pipelines de CI/CD y automatizaciones con Python.'
-          )
-        }
-      </p>
-      <h3 class="mt-14 mb-6 text-2xl md:text-3xl font-semibold text-default dark:text-slate-100">
-        {t('Outside of work', 'Fuera del trabajo')}
-      </h3>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div class={`${card} p-5 flex items-center gap-4`}>
-          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-300">
-            <Icon name="tabler:brain" class="w-6 h-6" />
-          </span>
-          <div>
-            <div class="font-semibold text-default dark:text-slate-100">{t('Research', 'Investigación')}</div>
-            <div class="text-sm text-muted dark:text-slate-400">
-              {t('Reading and studying AI papers', 'Leer y estudiar papers de inteligencia artificial')}
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>

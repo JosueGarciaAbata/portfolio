@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 import { Icon } from 'astro-icon/components';
 import Image from '~/components/common/Image.astro';
 import PostTags from '~/components/projects/Tags.astro';
+import Button from '~/components/ui/Button.astro';
 
 import { APP_BLOG } from 'astrowind:config';
 import type { Post } from '~/types';
@@ -13,9 +14,10 @@ import { getFormattedDate } from '~/utils/utils';
 
 export interface Props {
   post: Post;
+  moreText?: string;
 }
 
-const { post } = Astro.props;
+const { post, moreText = 'View more' } = Astro.props;
 const image = (await findImage(post.image)) as ImageMetadata | undefined;
 
 const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : '';
@@ -121,6 +123,19 @@ const link = APP_BLOG?.post?.isEnabled ? getPermalink(post.permalink, 'post') : 
         </footer>
       ) : (
         <Fragment />
+      )
+    }
+    {
+      link && (
+        <div class="mt-5">
+          <Button
+            href={link}
+            text={moreText}
+            icon="tabler:arrow-right"
+            aria-label={`${moreText}: ${post.title}`}
+            class="py-2 px-5 md:px-5 text-sm"
+          />
+        </div>
       )
     }
   </div>

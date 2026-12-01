@@ -63,6 +63,8 @@ export interface MetaData {
 
   openGraph?: MetaDataOpenGraph;
   twitter?: MetaDataTwitter;
+
+  languageAlternates?: Array<{ hreflang: string; href: string }>;
 }
 
 export interface MetaDataRobots {

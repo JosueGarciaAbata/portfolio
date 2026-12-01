@@ -11,10 +11,10 @@ export const getHeaderData = (lang: Lang = 'en') => {
   return {
     links: [
       { text: es ? 'Inicio' : 'Home', href: `${base}#home` },
+      { text: es ? 'Sobre mí' : 'About', href: `${base}#about` },
       { text: es ? 'Experiencia' : 'Experience', href: `${base}#experience` },
       { text: es ? 'Proyectos' : 'Projects', href: `${base}#projects` },
       { text: es ? 'Tecnologías' : 'Skills', href: `${base}#skills` },
-      { text: es ? 'Sobre mí' : 'About', href: `${base}#about` },
       { text: es ? 'Contacto' : 'Contact', href: `${base}#contact` },
       { text: es ? 'Todos los proyectos' : 'All Projects', href: getBlogPermalink() },
     ],
