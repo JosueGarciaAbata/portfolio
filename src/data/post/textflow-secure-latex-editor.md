@@ -46,7 +46,7 @@ and no access to the application's data or secrets. Every request is also checke
 the user's role in the project.
 
 <figure class="not-prose m-0 my-8">
-  <img src="/images/projects/textflow/architecture.png" alt="AWS architecture of TextFlow in CloudFormation Template Studio, showing the VPC, EC2 instance, CloudFront, ECR repositories, S3 and IAM roles" class="w-full rounded-lg shadow-lg ring-1 ring-gray-200 dark:ring-slate-700 bg-white" loading="lazy" decoding="async" />
+  <img src="/images/projects/textflow/architecture.png" alt="AWS architecture of TextFlow, users go through CloudFront to an EC2 instance running the frontend, backend, LaTeX sandbox and PostgreSQL in Docker, with secrets in Secrets Manager" class="w-full rounded-lg shadow-lg ring-1 ring-gray-200 dark:ring-slate-700 bg-white" loading="lazy" decoding="async" />
   <figcaption class="mt-2 text-sm text-center text-gray-500 dark:text-slate-400">The AWS infrastructure, defined as a CloudFormation stack and seen in Template Studio.</figcaption>
 </figure>
 
