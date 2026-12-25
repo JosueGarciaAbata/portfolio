@@ -29,7 +29,10 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     // Tag and category pages are noindex, so they stay out of the sitemap.
-    sitemap({ filter: (page) => !/\/(tag|category)\//.test(page) }),
+    sitemap({
+      filter: (page) => !/\/(tag|category)\//.test(page),
+      i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
+    }),
     mdx(),
     icon({
       include: {

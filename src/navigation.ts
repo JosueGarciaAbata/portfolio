@@ -1,11 +1,10 @@
 import { getBlogPermalink } from './utils/permalinks';
-
-type Lang = 'en' | 'es';
+import type { Lang } from './types';
 
 const linkedin = 'https://www.linkedin.com/in/josue-garcia-07ab94297/';
 const email = 'josuegarcab2@gmail.com';
 
-export const getHeaderData = (lang: Lang = 'en') => {
+export const getHeaderData = (lang: Lang = 'en', alternateHref = lang === 'es' ? '/' : '/es') => {
   const es = lang === 'es';
   const base = es ? '/es' : '/';
   return {
@@ -16,9 +15,9 @@ export const getHeaderData = (lang: Lang = 'en') => {
       { text: es ? 'Proyectos' : 'Projects', href: `${base}#projects` },
       { text: es ? 'Tecnologías' : 'Skills', href: `${base}#skills` },
       { text: es ? 'Contacto' : 'Contact', href: `${base}#contact` },
-      { text: es ? 'Todos los proyectos' : 'All Projects', href: getBlogPermalink() },
+      { text: es ? 'Todos los proyectos' : 'All Projects', href: getBlogPermalink(lang) },
     ],
-    actions: [{ text: es ? 'EN' : 'ES', href: es ? '/' : '/es', icon: 'tabler:language' }],
+    actions: [{ text: es ? 'EN' : 'ES', href: alternateHref, icon: 'tabler:language' }],
   };
 };
 

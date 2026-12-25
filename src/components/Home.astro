@@ -6,7 +6,7 @@ import profile from '~/assets/images/profile.jpg';
 import ProjectsHighlightedPosts from '~/components/widgets/ProjectsHighlightedPosts.astro';
 import Button from '~/components/ui/Button.astro';
 import { Icon } from 'astro-icon/components';
-import { getCanonical, getPermalink } from '~/utils/permalinks';
+import { getCanonical, getLanguageAlternates, getPermalink, localizePath, PERSON_ID } from '~/utils/permalinks';
 
 export interface Props {
   lang?: 'en' | 'es';
@@ -23,11 +23,7 @@ const metadata = {
     'Josué García Abata, Desarrollador Full Stack en Ecuador. Spring Boot, FastAPI, Angular, AWS y asistentes con inteligencia artificial (RAG). Proyectos, experiencia y CV.'
   ),
   openGraph: { locale: t('en_US', 'es_EC') },
-  languageAlternates: [
-    { hreflang: 'en', href: String(getCanonical('/')) },
-    { hreflang: 'es', href: String(getCanonical('/es')) },
-    { hreflang: 'x-default', href: String(getCanonical('/')) },
-  ],
+  languageAlternates: getLanguageAlternates('/'),
 };
 
 const heroStack = ['devicon:java', 'devicon:spring', 'tabler:brand-aws', 'devicon:docker', 'devicon:angular'];
@@ -78,7 +74,6 @@ const skillGroups = [
       { name: 'OpenAI', icon: 'tabler:brand-openai' },
       { name: 'Amazon Bedrock', icon: 'tabler:brand-aws' },
       { name: 'Computer Vision', icon: 'tabler:eye' },
-      { name: 'PyTorch', icon: 'devicon:pytorch' },
       { name: t('Automation', 'Automatización'), icon: 'tabler:settings-automation' },
     ],
   },
@@ -196,7 +191,7 @@ const experience = {
     { name: 'pgvector', icon: 'tabler:vector-triangle' },
     { name: 'Azure', icon: 'devicon:azure' },
   ],
-  href: getPermalink('projects/kronhos-ai-assistant', 'post'),
+  href: localizePath(getPermalink('projects/kronhos-ai-assistant', 'post'), lang),
 };
 
 const freelance = {
@@ -290,7 +285,7 @@ const jobs = [
     ],
     image: freelance.image,
     tags: freelance.tags,
-    href: getPermalink('projects/petsafe-veterinary-clinic-management', 'post'),
+    href: localizePath(getPermalink('projects/petsafe-veterinary-clinic-management', 'post'), lang),
     linkLabel: t('See an example', 'Ver un ejemplo'),
   },
 ];
@@ -363,18 +358,30 @@ const heroLinks = [
 
 const personJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  mainEntity: {
-    '@type': 'Person',
-    name: 'Josué García Abata',
-    alternateName: ['Josue Garcia', 'Josue Garcia Abata'],
-    jobTitle: t('Full Stack Developer', 'Desarrollador Full Stack'),
-    description: metadata.description,
-    url: String(getCanonical('/')),
-    image: String(new URL(profile.src, Astro.site)),
-    address: { '@type': 'PostalAddress', addressLocality: 'Ambato', addressCountry: 'EC' },
-    sameAs: heroLinks.filter((l) => l.href.startsWith('http')).map((l) => l.href),
-  },
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'Josué García Abata',
+      alternateName: ['Josue Garcia', 'Josué García', 'Josue Garcia Abata'],
+      url: String(getCanonical('/')),
+    },
+    {
+      '@type': 'ProfilePage',
+      inLanguage: lang,
+      mainEntity: {
+        '@type': 'Person',
+        '@id': PERSON_ID,
+        name: 'Josué García Abata',
+        alternateName: ['Josue Garcia', 'Josué García', 'Josue Garcia Abata'],
+        jobTitle: t('Full Stack Developer', 'Desarrollador Full Stack'),
+        description: metadata.description,
+        url: String(getCanonical('/')),
+        image: String(new URL(profile.src, Astro.site)),
+        address: { '@type': 'PostalAddress', addressLocality: 'Ambato', addressCountry: 'EC' },
+        sameAs: heroLinks.filter((l) => l.href.startsWith('http')).map((l) => l.href),
+      },
+    },
+  ],
 });
 
 const cvText = t('Download CV', 'Descargar CV');
@@ -450,7 +457,7 @@ const section = 'scroll-mt-[96px] md:scroll-mt-[88px]';
         <div class="lg:col-span-4 flex justify-center lg:justify-end fade-up" style="--d:300ms">
           <Image
             src={profile}
-            alt="Josue Garcia"
+            alt="Josué García Abata"
             width={640}
             height={820}
             class="hero-photo h-80 w-64 md:h-[24rem] md:w-72 lg:h-[26rem] lg:w-[22rem] object-cover object-[50%_15%]"
@@ -562,11 +569,12 @@ const section = 'scroll-mt-[96px] md:scroll-mt-[88px]';
       title={t('Featured <em>projects.</em>', 'Proyectos <em>destacados.</em>')}
       linkText={t('All projects', 'Todos los proyectos')}
       moreText={t('View more', 'Ver más')}
+      lang={lang}
       postIds={[
         'textflow-secure-latex-editor',
+        'cuadra-payment-reconciliation',
         'brunexa-bank',
         'vehicle-monitoring-plate-recognition',
-        'iron-zone-gym-management-odoo',
       ]}
     />
   </div>

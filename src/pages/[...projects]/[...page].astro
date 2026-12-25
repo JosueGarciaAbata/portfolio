@@ -5,6 +5,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import BlogList from '~/components/projects/List.astro';
 import Headline from '~/components/projects/Headline.astro';
 import Pagination from '~/components/projects/Pagination.astro';
+import { getLanguageAlternates, getPermalink, localizePath } from '~/utils/permalinks';
 // import PostTags from "~/components/projects/Tags.astro";
 
 import { blogListRobots, getStaticPathsBlogList } from '~/utils/projects';
@@ -17,14 +18,19 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { page } = Astro.props as Props;
+const { page, lang } = Astro.props as Props;
 const currentPage = page.currentPage ?? 1;
+const es = lang === 'es';
+const pageSuffix = currentPage > 1 ? ` — ${es ? 'Página' : 'Page'} ${currentPage}` : '';
+const enPath = getPermalink(es ? page.url.current.replace(/^\/es(?=\/)/, '') : page.url.current);
+const alternateHref = es ? enPath : localizePath(enPath, 'es');
 
 // const allCategories = await findCategories();
 // const allTags = await findTags();
 
 const metadata = {
-  title: `All Projects${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
+  title: `${es ? 'Todos los proyectos' : 'All Projects'}${pageSuffix}`,
+  languageAlternates: getLanguageAlternates(enPath),
   robots: {
     index: blogListRobots?.index && currentPage === 1,
     follow: blogListRobots?.follow,
@@ -35,11 +41,16 @@ const metadata = {
 };
 ---
 
-<Layout metadata={metadata}>
+<Layout metadata={metadata} lang={lang} alternateHref={alternateHref}>
   <section class="px-6 sm:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
-    <Headline subtitle="A complete list of my projects, systems, and technical work.">All Projects</Headline>
-    <BlogList posts={page.data} />
-    <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+    <Headline
+      subtitle={es
+        ? 'La lista completa de mis proyectos, sistemas y trabajo técnico.'
+        : 'A complete list of my projects, systems, and technical work.'}
+      >{es ? 'Todos los proyectos' : 'All Projects'}</Headline
+    >
+    <BlogList posts={page.data} lang={lang} />
+    <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} lang={lang} />
     <!--
       <PostTags tags={allCategories} class="mb-2" title="Search by Categories:" isCategory />
       <PostTags tags={allTags}  title="Search by Tags:" />

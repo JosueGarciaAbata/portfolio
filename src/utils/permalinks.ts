@@ -3,6 +3,7 @@ import slugify from 'limax';
 import { SITE, APP_BLOG } from 'astrowind:config';
 
 import { trim } from '~/utils/utils';
+import type { Lang } from '~/types';
 
 export const trimSlash = (s: string) => trim(trim(s, '/'));
 const createPath = (...params: string[]) => {
@@ -90,7 +91,20 @@ export const getPermalink = (slug = '', type = 'page'): string => {
 export const getHomePermalink = (): string => getPermalink('/');
 
 /** */
-export const getBlogPermalink = (): string => getPermalink(BLOG_BASE);
+export const getBlogPermalink = (lang?: Lang): string => localizePath(getPermalink(BLOG_BASE), lang);
+
+/** Spanish pages mirror the English paths under /es */
+export const localizePath = (path: string, lang?: Lang): string => (lang === 'es' ? createPath('es', path) : path);
+
+/** Structured data id that ties every project to the author */
+export const PERSON_ID = `${getCanonical('/')}/#person`;
+
+/** hreflang entries for a page, from its English path */
+export const getLanguageAlternates = (path: string) => [
+  { hreflang: 'en', href: String(getCanonical(path)) },
+  { hreflang: 'es', href: String(getCanonical(localizePath(path, 'es'))) },
+  { hreflang: 'x-default', href: String(getCanonical(path)) },
+];
 
 /** */
 export const getAsset = (path: string): string =>

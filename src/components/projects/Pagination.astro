@@ -2,15 +2,23 @@
 import { Icon } from 'astro-icon/components';
 import { getPermalink } from '~/utils/permalinks';
 import Button from '~/components/ui/Button.astro';
+import type { Lang } from '~/types';
 
 export interface Props {
   prevUrl?: string;
   nextUrl?: string;
   prevText?: string;
   nextText?: string;
+  lang?: Lang;
 }
 
-const { prevUrl, nextUrl, prevText = 'Newer posts', nextText = 'Older posts' } = Astro.props;
+const {
+  prevUrl,
+  nextUrl,
+  lang,
+  prevText = lang === 'es' ? 'Más recientes' : 'Newer projects',
+  nextText = lang === 'es' ? 'Más antiguos' : 'Older projects',
+} = Astro.props;
 ---
 
 {

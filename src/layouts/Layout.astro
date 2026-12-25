@@ -34,7 +34,7 @@ const { language, textDirection } = I18N;
     <Favicons />
     <CustomStyles />
     <ApplyColorMode />
-    <Metadata {...metadata} />
+    <Metadata {...metadata} openGraph={{ locale: lang === 'es' ? 'es_EC' : 'en_US', ...metadata.openGraph }} />
     <SiteVerification />
     <Analytics />
 

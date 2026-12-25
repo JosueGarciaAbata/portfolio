@@ -6,6 +6,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import BlogList from '~/components/projects/List.astro';
 import Headline from '~/components/projects/Headline.astro';
 import Pagination from '~/components/projects/Pagination.astro';
+import { getLanguageAlternates, getPermalink, localizePath } from '~/utils/permalinks';
 
 export const prerender = true;
 
@@ -15,12 +16,17 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { page, tag } = Astro.props as Props;
+const { page, tag, lang } = Astro.props as Props;
 
 const currentPage = page.currentPage ?? 1;
+const es = lang === 'es';
+const pageSuffix = currentPage > 1 ? ` — ${es ? 'Página' : 'Page'} ${currentPage}` : '';
+const enPath = getPermalink(es ? page.url.current.replace(/^\/es(?=\/)/, '') : page.url.current);
+const alternateHref = es ? enPath : localizePath(enPath, 'es');
 
 const metadata = {
-  title: `Projects tagged '${tag.title}'${currentPage > 1 ? ` — Page ${currentPage} ` : ''}`,
+  title: `${es ? 'Proyectos con la etiqueta' : 'Projects tagged'} '${tag.title}'${pageSuffix}`,
+  languageAlternates: getLanguageAlternates(enPath),
   robots: {
     index: blogTagRobots?.index,
     follow: blogTagRobots?.follow,
@@ -28,10 +34,10 @@ const metadata = {
 };
 ---
 
-<Layout metadata={metadata}>
+<Layout metadata={metadata} lang={lang} alternateHref={alternateHref}>
   <section class="px-4 md:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
-    <Headline>Projects tagged: {tag.title}</Headline>
-    <BlogList posts={page.data} />
-    <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
+    <Headline>{es ? 'Proyectos con la etiqueta' : 'Projects tagged'}: {tag.title}</Headline>
+    <BlogList posts={page.data} lang={lang} />
+    <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} lang={lang} />
   </section>
 </Layout>

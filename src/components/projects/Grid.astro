@@ -1,15 +1,16 @@
 ---
 import Item from '~/components/projects/GridItem.astro';
-import type { Post } from '~/types';
+import type { Lang, Post } from '~/types';
 
 export interface Props {
   posts: Array<Post>;
   moreText?: string;
+  lang?: Lang;
 }
 
-const { posts, moreText } = Astro.props;
+const { posts, moreText, lang } = Astro.props;
 ---
 
 <div class="grid gap-6 row-gap-5 md:grid-cols-2 lg:grid-cols-4 -mb-6">
-  {posts.map((post) => <Item post={post} moreText={moreText} />)}
+  {posts.map((post) => <Item post={post} moreText={moreText} lang={lang} />)}
 </div>

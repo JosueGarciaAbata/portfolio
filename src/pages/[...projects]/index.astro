@@ -7,7 +7,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import SinglePost from '~/components/projects/SinglePost.astro';
 import ToProjectsLink from '~/components/projects/ToProjectsLink.astro';
 
-import { getCanonical, getPermalink } from '~/utils/permalinks';
+import { getCanonical, getLanguageAlternates, getPermalink, PERSON_ID } from '~/utils/permalinks';
 import { getStaticPathsBlogPost, blogPostRobots } from '~/utils/projects';
 import { findImage } from '~/utils/images';
 import type { MetaData } from '~/types';
@@ -21,15 +21,18 @@ export const getStaticPaths = (async () => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { post } = Astro.props as Props;
+const { post, lang, alternate } = Astro.props as Props;
 
 const url = getCanonical(getPermalink(post.permalink, 'post'));
+const alternateHref = alternate && getPermalink(alternate.permalink, 'post');
+const enPath = getPermalink((lang === 'es' && alternate ? alternate : post).permalink, 'post');
 const image = (await findImage(post.image)) as ImageMetadata | string | undefined;
 
 const metadata = merge(
   {
     title: post.title,
     description: post.excerpt,
+    ...(alternate ? { languageAlternates: getLanguageAlternates(enPath) } : {}),
     robots: {
       index: blogPostRobots?.index,
       follow: blogPostRobots?.follow,
@@ -43,12 +46,25 @@ const metadata = merge(
   },
   { ...(post?.metadata ? { ...post.metadata, canonical: post.metadata?.canonical || url } : {}) }
 ) as MetaData;
+
+const projectJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: post.title,
+  description: post.excerpt,
+  url: String(url),
+  inLanguage: lang,
+  datePublished: post.publishDate.toISOString(),
+  keywords: post.tags?.map((tag) => tag.title).join(', '),
+  author: { '@type': 'Person', '@id': PERSON_ID, name: 'Josué García Abata', url: String(getCanonical('/')) },
+});
 ---
 
-<Layout metadata={metadata}>
-  <SinglePost post={{ ...post, image: image }} url={url}>
+<Layout metadata={metadata} lang={lang} alternateHref={alternateHref}>
+  <script is:inline type="application/ld+json" set:html={projectJsonLd} />
+  <SinglePost post={{ ...post, image: image }} url={url} lang={lang}>
     {post.Content ? <post.Content /> : <Fragment set:html={post.content || ''} />}
   </SinglePost>
-  <ToProjectsLink />
-  <RelatedPosts post={post} />
+  <ToProjectsLink lang={lang} />
+  <RelatedPosts post={post} lang={lang} />
 </Layout>

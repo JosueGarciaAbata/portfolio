@@ -6,7 +6,7 @@ import Grid from '~/components/projects/Grid.astro';
 import { getBlogPermalink } from '~/utils/permalinks';
 import { findPostsByIds } from '~/utils/projects';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
-import type { Widget } from '~/types';
+import type { Lang, Widget } from '~/types';
 
 export interface Props extends Widget {
   title?: string;
@@ -15,12 +15,14 @@ export interface Props extends Widget {
   information?: string;
   postIds: string[];
   moreText?: string;
+  lang?: Lang;
 }
 
 const {
+  lang,
   title = await Astro.slots.render('title'),
   linkText = 'View all projects',
-  linkUrl = getBlogPermalink(),
+  linkUrl = getBlogPermalink(lang),
   information = await Astro.slots.render('information'),
   postIds = [],
   moreText,
@@ -31,7 +33,7 @@ const {
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
 
-const posts = APP_BLOG.isEnabled ? await findPostsByIds(postIds) : [];
+const posts = APP_BLOG.isEnabled ? await findPostsByIds(postIds, lang) : [];
 ---
 
 {
@@ -58,7 +60,7 @@ const posts = APP_BLOG.isEnabled ? await findPostsByIds(postIds) : [];
         {information && <p class="text-muted dark:text-slate-400 lg:text-sm lg:max-w-md" set:html={information} />}
       </div>
 
-      <Grid posts={posts} moreText={moreText} />
+      <Grid posts={posts} moreText={moreText} lang={lang} />
     </WidgetWrapper>
   ) : (
     <Fragment />

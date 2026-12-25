@@ -80,5 +80,3 @@ I load-tested the chat API with k6: 632 requests at 10 virtual users, with a p95
     <figcaption class="mt-2 text-sm text-center text-gray-500 dark:text-slate-400">WhatsApp conversations with their state.</figcaption>
   </figure>
 </div>
-
-The code belongs to the company, so it is not public.

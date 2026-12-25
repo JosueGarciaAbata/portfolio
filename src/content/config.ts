@@ -46,26 +46,35 @@ const metadataDefinition = () =>
     })
     .optional();
 
+const postSchema = z.object({
+  publishDate: z.date().optional(),
+  updateDate: z.date().optional(),
+  hideDate: z.boolean().optional(),
+  draft: z.boolean().optional(),
+
+  title: z.string(),
+  excerpt: z.string().optional(),
+  image: z.string().optional(),
+
+  category: z.string().optional(),
+  tags: z.array(z.string()).optional(),
+  author: z.string().optional(),
+
+  metadata: metadataDefinition(),
+});
+
 const postCollection = defineCollection({
   loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/data/post' }),
-  schema: z.object({
-    publishDate: z.date().optional(),
-    updateDate: z.date().optional(),
-    hideDate: z.boolean().optional(),
-    draft: z.boolean().optional(),
+  schema: postSchema,
+});
 
-    title: z.string(),
-    excerpt: z.string().optional(),
-    image: z.string().optional(),
-
-    category: z.string().optional(),
-    tags: z.array(z.string()).optional(),
-    author: z.string().optional(),
-
-    metadata: metadataDefinition(),
-  }),
+// Spanish translations: same file name as the English post.
+const postEsCollection = defineCollection({
+  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/data/post/es' }),
+  schema: postSchema,
 });
 
 export const collections = {
   post: postCollection,
+  postEs: postEsCollection,
 };

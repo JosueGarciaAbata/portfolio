@@ -1,19 +1,20 @@
 ---
 import Item from '~/components/projects/ListItem.astro';
-import type { Post } from '~/types';
+import type { Lang, Post } from '~/types';
 
 export interface Props {
   posts: Array<Post>;
+  lang?: Lang;
 }
 
-const { posts } = Astro.props;
+const { posts, lang } = Astro.props;
 ---
 
 <ul>
   {
     posts.map((post) => (
       <li class="mb-12 md:mb-20">
-        <Item post={post} />
+        <Item post={post} lang={lang} />
       </li>
     ))
   }

@@ -3,14 +3,15 @@ import { APP_BLOG } from 'astrowind:config';
 
 import { getRelatedPosts } from '~/utils/projects';
 import ProjectsHighlightedPosts from '../widgets/ProjectsHighlightedPosts.astro';
-import type { Post } from '~/types';
+import type { Lang, Post } from '~/types';
 import { getBlogPermalink } from '~/utils/permalinks';
 
 export interface Props {
   post: Post;
+  lang?: Lang;
 }
 
-const { post } = Astro.props;
+const { post, lang = 'en' } = Astro.props;
 
 const relatedPosts = post.tags ? await getRelatedPosts(post, 4) : [];
 ---
@@ -22,9 +23,11 @@ const relatedPosts = post.tags ? await getRelatedPosts(post, 4) : [];
         container:
           'pt-0 lg:pt-0 md:pt-0 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
       }}
-      title="Related Projects"
-      linkText="View All Projects"
-      linkUrl={getBlogPermalink()}
+      title={lang === 'es' ? 'Proyectos relacionados' : 'Related Projects'}
+      linkText={lang === 'es' ? 'Todos los proyectos' : 'View All Projects'}
+      moreText={lang === 'es' ? 'Ver más' : undefined}
+      lang={lang}
+      linkUrl={getBlogPermalink(lang)}
       postIds={relatedPosts.map((post) => post.id)}
     />
   ) : null

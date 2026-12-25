@@ -6,14 +6,16 @@ import Announcement from '~/components/widgets/Announcement.astro';
 
 import { getHeaderData, getFooterData } from '~/navigation';
 
-import type { MetaData } from '~/types';
+import type { Lang, MetaData } from '~/types';
 
 export interface Props {
   metadata?: MetaData;
-  lang?: 'en' | 'es';
+  lang?: Lang;
+  /** This page in the other language; defaults to the other home */
+  alternateHref?: string;
 }
 
-const { metadata, lang = 'en' } = Astro.props;
+const { metadata, lang = 'en', alternateHref } = Astro.props;
 ---
 
 <Layout metadata={metadata} lang={lang}>
@@ -21,12 +23,12 @@ const { metadata, lang = 'en' } = Astro.props;
     <Announcement />
   </slot>
   <slot name="header">
-    <Header {...getHeaderData(lang)} isSticky showToggleTheme />
+    <Header {...getHeaderData(lang, alternateHref)} lang={lang} isSticky showToggleTheme />
   </slot>
   <main>
     <slot />
   </main>
   <slot name="footer">
-    <Footer {...getFooterData(lang)} />
+    <Footer {...getFooterData(lang)} lang={lang} />
   </slot>
 </Layout>

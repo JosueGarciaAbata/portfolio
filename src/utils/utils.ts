@@ -1,13 +1,16 @@
 import { I18N } from 'astrowind:config';
 
-export const formatter: Intl.DateTimeFormat = new Intl.DateTimeFormat(I18N?.language, {
+const dateOptions: Intl.DateTimeFormatOptions = {
   year: 'numeric',
   month: 'short',
   day: 'numeric',
   timeZone: 'UTC',
-});
+};
 
-export const getFormattedDate = (date: Date): string => (date ? formatter.format(date) : '');
+export const formatter: Intl.DateTimeFormat = new Intl.DateTimeFormat(I18N?.language, dateOptions);
+
+export const getFormattedDate = (date: Date, lang?: string): string =>
+  date ? (lang ? new Intl.DateTimeFormat(lang, dateOptions) : formatter).format(date) : '';
 
 export const trim = (str = '', ch?: string) => {
   let start = 0,
